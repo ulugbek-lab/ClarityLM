@@ -123,12 +123,36 @@ A custom `ask_clarityLM()` function provides:
 
 The project is experimental. Model responses may be inaccurate, and no production-level reliability guarantees are made.
 
+## Recovered training evidence
+
+The project owner identifies ClarityLM as the renamed Jaydari GPT project. The original checkpoint archive verifies the following training metrics; the separate ClarityLM-RAG adapter has not been independently hash-compared.
+
+| Metric | Result |
+| --- | ---: |
+| Completed epochs / optimizer steps | 2 / 3,500 |
+| First → last logged training loss | 1.4868 → 1.1513 |
+| Relative reduction | 22.57% |
+| First → last logged training token accuracy | 61.86% → 69.47% |
+| Minimum logged training loss | 1.0598 |
+| Saved adapter parameters | 1,126,400 |
+| Adapter size | 2.16 MiB |
+| Final logged cumulative tokens | 2,683,790 |
+
+![Training loss](evaluation/training_loss.svg)
+
+![Training token accuracy](evaluation/token_accuracy.svg)
+
+[Detailed training report](evaluation/training_report.md) · [Metrics](evaluation/training_metrics.json) · [175 logged intervals](evaluation/training_history.json)
+
+These are training metrics, not held-out validation or factual answer accuracy. The actual archive logs every 20 steps, whereas the historical notebook specifies 30. No base-model comparison score or RAG retrieval accuracy has been measured in the recovered evidence.
+
 ## Repository Structure
 
 ```text
 ClarityLM/
 ├── README.md
-└── ClarityLM.ipynb
+├── ClarityLM.ipynb
+└── evaluation/   # Recovered training metrics, history, report and charts
 ```
 
 `ClarityLM.ipynb` contains the model-loading, dataset preparation, fine-tuning, saving, and inference experiments.
@@ -146,13 +170,13 @@ Trained adapter weights and dataset caches are not included in the repository.
 7. Execute the supervised fine-tuning process.
 8. Save the resulting adapter and evaluate generated responses.
 
-The historical notebook installs unpinned dependencies. Its original exact package versions and successful hardware configuration are not established. Use a compatible CUDA runtime with Transformers, PyTorch, BitsAndBytes, Datasets, PEFT, TRL and LangDetect; check the installed SFTTrainer API before training.
+The historical notebook installs unpinned dependencies. The original model card records several framework versions (see the training report); the complete dependency lock and hardware configuration are not established. Use a compatible CUDA runtime with Transformers, PyTorch, BitsAndBytes, Datasets, PEFT, TRL and LangDetect; check the installed SFTTrainer API before training.
 
 The notebook sets BF16 computation and `bf16=True` despite comments suggesting FP16 for T4. Select the precision appropriate to the GPU and keep quantization compute dtype and training precision consistent (a T4 does not support native BF16 training). These are reproduction notes, not a claim that a revised training run has been verified.
 
 ## Evaluation and historical limitations
 
-- The notebook contains the training and adapter-export implementation, but no retained training-loss output, held-out evaluation scores or verified completion record for the two configured epochs.
+- The notebook itself has no retained training outputs. The original Jaydari GPT checkpoint archive has since been recovered and verifies two completed epochs and 3,500 optimizer steps. See the training evidence section below. Held-out evaluation remains unavailable.
 - The training template spells its heading `### Intrsuctions:` while inference uses `### Instruction:`. This historical mismatch may affect behavior. Preserve the original notebook and adapter provenance; any future corrected training run should use a consistent template for training and inference and be evaluated separately.
 - No independent validation set, retrieval benchmark or measured operational cost reduction is established by this repository.
 - The adapter is not distributed here. Export the trusted adapter configuration, weights and tokenizer from the notebook and place them in the companion application's `clarityLM/` directory, or configure its `LLM_ADAPTER_PATH`. Exact provenance of a separately supplied adapter must be verified by its owner.
