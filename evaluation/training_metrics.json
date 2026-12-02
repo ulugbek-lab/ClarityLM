@@ -1,5 +1,5 @@
 {
-  "source": "Original jaydari_gpt.zip, checkpoint-3500/trainer_state.json; owner identifies ClarityLM as renamed project",
+  "source": "ClarityLM original training run, checkpoint-3500/trainer_state.json (historical archive: jaydari_gpt.zip)",
   "checkpoint_state_sha256": "7fb1f16ec28b306e871b18436810abf37d06fbfca76f2bd34387b62688bff654",
   "adapter_sha256": "ccff7a4cb1c28dfa9482a09b9bcf3d55c61929d88994e1ef28c47c7d69eaa1f0",
   "completed_epochs": 2,
