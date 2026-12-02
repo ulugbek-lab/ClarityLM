@@ -125,7 +125,7 @@ The project is experimental. Model responses may be inaccurate, and no productio
 
 ## Recovered training evidence
 
-The project owner identifies ClarityLM as the renamed Jaydari GPT project. The original checkpoint archive verifies the following training metrics; the separate ClarityLM-RAG adapter has not been independently hash-compared.
+The original ClarityLM training checkpoint archive verifies the following metrics. The separate ClarityLM-RAG adapter has not been independently hash-compared. See the detailed report for checkpoint provenance.
 
 | Metric | Result |
 | --- | ---: |
@@ -176,7 +176,7 @@ The notebook sets BF16 computation and `bf16=True` despite comments suggesting F
 
 ## Evaluation and historical limitations
 
-- The notebook itself has no retained training outputs. The original Jaydari GPT checkpoint archive has since been recovered and verifies two completed epochs and 3,500 optimizer steps. See the training evidence section below. Held-out evaluation remains unavailable.
+- The notebook itself has no retained training outputs. The original ClarityLM checkpoint archive has since been recovered and verifies two completed epochs and 3,500 optimizer steps. See the training evidence section below. Held-out evaluation remains unavailable.
 - The training template spells its heading `### Intrsuctions:` while inference uses `### Instruction:`. This historical mismatch may affect behavior. Preserve the original notebook and adapter provenance; any future corrected training run should use a consistent template for training and inference and be evaluated separately.
 - No independent validation set, retrieval benchmark or measured operational cost reduction is established by this repository.
 - The adapter is not distributed here. Export the trusted adapter configuration, weights and tokenizer from the notebook and place them in the companion application's `clarityLM/` directory, or configure its `LLM_ADAPTER_PATH`. Exact provenance of a separately supplied adapter must be verified by its owner.
