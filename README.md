@@ -1,11 +1,12 @@
 # ClarityLM
 
-
 **ClarityLM** is an experimental large language model fine-tuning project built using TinyLlama-1.1B-Chat, Hugging Face Transformers, and Parameter-Efficient Fine-Tuning (PEFT).
 
 The project explores how pretrained language models can be adapted for instruction-following tasks using **QLoRA**, combining 4-bit quantization with Low-Rank Adaptation (LoRA) to reduce GPU memory requirements.
 
 ClarityLM is developed and experimented with in Google Colab using PyTorch.
+
+[Companion RAG application](https://github.com/ulugbek-lab/ClarityLM-RAG) · [Fine-tuning notebook](ClarityLM.ipynb) · [Developer portfolio](https://chris-portfolio-iota.vercel.app)
 
 ## Project Overview
 
@@ -87,7 +88,7 @@ This approach reduces the number of trainable parameters and makes experimentati
 
 **Dataset:** [yahma/alpaca-cleaned](https://huggingface.co/datasets/yahma/alpaca-cleaned)
 
-The notebook uses 7,000 selected examples from the Alpaca Cleaned instruction-following dataset.
+The notebook selects the first 7,000 examples from Alpaca Cleaned, then shuffles that subset with seed 42. This is not a random sample of the full dataset.
 
 Each example contains an instruction, an optional input, and an expected response.
 
@@ -101,7 +102,7 @@ The data is formatted into instruction-response text for supervised fine-tuning.
 | Per-device Batch Size | 1 |
 | Gradient Accumulation | 4 |
 | Effective Batch Size | 4 on one device |
-| Training Epochs | 2 |
+| Configured Training Epochs | 2 |
 | Checkpoint Strategy | Per epoch |
 | Logging Interval | 30 steps |
 | Training Method | LoRA / QLoRA |
@@ -145,7 +146,17 @@ Trained adapter weights and dataset caches are not included in the repository.
 7. Execute the supervised fine-tuning process.
 8. Save the resulting adapter and evaluate generated responses.
 
-Some training settings may require adjustment depending on the available GPU and installed library versions.
+The historical notebook installs unpinned dependencies. Its original exact package versions and successful hardware configuration are not established. Use a compatible CUDA runtime with Transformers, PyTorch, BitsAndBytes, Datasets, PEFT, TRL and LangDetect; check the installed SFTTrainer API before training.
+
+The notebook sets BF16 computation and `bf16=True` despite comments suggesting FP16 for T4. Select the precision appropriate to the GPU and keep quantization compute dtype and training precision consistent (a T4 does not support native BF16 training). These are reproduction notes, not a claim that a revised training run has been verified.
+
+## Evaluation and historical limitations
+
+- The notebook contains the training and adapter-export implementation, but no retained training-loss output, held-out evaluation scores or verified completion record for the two configured epochs.
+- The training template spells its heading `### Intrsuctions:` while inference uses `### Instruction:`. This historical mismatch may affect behavior. Preserve the original notebook and adapter provenance; any future corrected training run should use a consistent template for training and inference and be evaluated separately.
+- No independent validation set, retrieval benchmark or measured operational cost reduction is established by this repository.
+- The adapter is not distributed here. Export the trusted adapter configuration, weights and tokenizer from the notebook and place them in the companion application's `clarityLM/` directory, or configure its `LLM_ADAPTER_PATH`. Exact provenance of a separately supplied adapter must be verified by its owner.
+- QLoRA quantization is a training configuration; the companion RAG loader does not currently configure 4-bit inference.
 
 ## Project Status
 
