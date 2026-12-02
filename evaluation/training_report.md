@@ -2,9 +2,9 @@
 
 ## Provenance
 
-The project owner identifies ClarityLM as the renamed Jaydari GPT project. This report records the original Jaydari training run, recovered from the owner's `jaydari_gpt.zip` archive. The original and renamed notebooks use matching core training settings. The separately installed ClarityLM-RAG adapter has not been independently hash-compared.
+This report records the original ClarityLM training run. The project was previously named Jaydari GPT; the historical archive retains that filename and directory structure. The original and current notebooks use matching core training settings. The separately installed ClarityLM-RAG adapter has not been independently hash-compared.
 
-Source: `jaydari_gpt/checkpoint-3500/trainer_state.json`. The epoch-1 checkpoint records step 1750 and epoch 1.0; the final state records step 3500, max_steps 3500 and epoch 2.0. The archive's final exported adapter and final checkpoint adapter have identical SHA-256 hashes:
+Source: `checkpoint-3500/trainer_state.json` inside the original `jaydari_gpt.zip` archive. The epoch-1 checkpoint records step 1750 and epoch 1.0; the final state records step 3500, max_steps 3500 and epoch 2.0. The archive's final exported adapter and final checkpoint adapter have identical SHA-256 hashes:
 
 `ccff7a4cb1c28dfa9482a09b9bcf3d55c61929d88994e1ef28c47c7d69eaa1f0`
 
@@ -48,4 +48,4 @@ The original exported model card records PyTorch 2.9.0+cu126, Transformers 4.57.
 
 No held-out validation loss, independent test set, base-versus-fine-tuned benchmark, or RAG retrieval accuracy is established by the archive. No estimated scores are presented as measured results. A future evaluation can use the saved adapter without retraining; it should compare both models on the same held-out examples with consistent prompts and decoding settings. Retrieval evaluation is a separate experiment for the companion RAG application.
 
-See [original notebook](https://github.com/ulugbek-lab/Jaydari.gpt/blob/main/jaydari_gpt.ipynb) and [ClarityLM-RAG](https://github.com/ulugbek-lab/ClarityLM-RAG).
+See [ClarityLM notebook](../ClarityLM.ipynb) and [ClarityLM-RAG](https://github.com/ulugbek-lab/ClarityLM-RAG).
